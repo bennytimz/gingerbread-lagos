@@ -9,65 +9,44 @@ import { createBuildings } from './buildings.js';
 import { createStreet } from './street.js';
 import { createAtmosphere } from './atmosphere.js';
 
+// Explicit type for module return values
+interface ModuleResult {
+  group: THREE.Group;
+  clickables: ClickableObject[];
+}
+
+interface StreetResult extends ModuleResult {
+  animate: (delta: number) => void;
+}
+
 export async function createScene(
   scene: THREE.Scene,
   moodConfig: MoodConfig
 ): Promise<SceneComposition> {
-  // Create all scene components
-  const buildings = createBuildings(moodConfig);
-  const street = createStreet(moodConfig);
-  const atmosphere = createAtmosphere(moodConfig);
+  // Create all scene components - all return { group, clickables }
+  const buildingsResult: ModuleResult = createBuildings(moodConfig);
+  const streetResult: StreetResult = createStreet(moodConfig);
+  const atmosphereResult: ModuleResult = createAtmosphere(moodConfig);
 
   // Add to scene
-  scene.add(buildings);
-  scene.add(street);
-  scene.add(atmosphere);
+  scene.add(buildingsResult.group);
+  scene.add(streetResult.group);
+  scene.add(atmosphereResult.group);
 
-  // Collect clickable objects
+  // Collect clickable objects from all components
   const clickables: ClickableObject[] = [
-    ...collectClickables(buildings, 'compound-house'),
-    ...collectClickables(buildings, 'church'),
-    ...collectClickables(buildings, 'face-me-building'),
-    ...collectClickables(street, 'mama-put-stall'),
-    ...collectClickables(street, 'street-sign'),
-    ...collectClickables(street, 'palm-tree'),
-    ...collectClickables(street, 'danfo-bus'),
+    ...buildingsResult.clickables,
+    ...streetResult.clickables,
+    ...atmosphereResult.clickables,
   ];
 
   return {
     scene,
-    buildings,
-    street,
-    atmosphere,
+    buildings: buildingsResult.group,
+    street: streetResult.group,
+    atmosphere: atmosphereResult.group,
     clickables,
   };
-}
-
-function collectClickables(
-  group: THREE.Group,
-  type: ClickableObject['type']
-): ClickableObject[] {
-  const results: ClickableObject[] = [];
-  
-  group.traverse((child) => {
-    if (child instanceof THREE.Mesh && child.userData.clickable) {
-      results.push({
-        mesh: child,
-        type,
-        id: child.userData.id || `${type}-${results.length}`,
-        onClick: child.userData.onClick,
-      });
-    } else if (child instanceof THREE.Group && child.userData.clickable) {
-      results.push({
-        mesh: child,
-        type,
-        id: child.userData.id || `${type}-${results.length}`,
-        onClick: child.userData.onClick,
-      });
-    }
-  });
-  
-  return results;
 }
 
 // Re-export for other builders
