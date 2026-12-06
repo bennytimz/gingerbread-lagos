@@ -18,67 +18,83 @@ interface TourState {
 
 function createWaypoints(): TourWaypoint[] {
   return [
-    // 1. Start: Overview of street from above
+    // 1. Start: Wide overview of entire village from high above (farther back)
     {
-      position: new THREE.Vector3(0, 35, 40),
+      position: new THREE.Vector3(0, 50, 60),
       target: new THREE.Vector3(0, 5, 0),
-      duration: 8,
+      duration: 10,
       mood: 'noon',
       easing: easeInOutCubic,
     },
-    // 2. Yoruba Compound House (left/north side)
+    // 2. Yoruba Compound House (left/north side) - pulled back for full framing
     {
-      position: new THREE.Vector3(-25, 15, 10),
+      position: new THREE.Vector3(-35, 25, 20),
       target: new THREE.Vector3(-20, 5, 5),
       duration: 10,
       mood: 'noon',
       easing: easeInOutCubic,
     },
-    // 3. Church with bell tower
+    // 3. Church with bell tower - higher angle to see tower
     {
-      position: new THREE.Vector3(-20, 20, -15),
-      target: new THREE.Vector3(-18, 8, -12),
+      position: new THREE.Vector3(-25, 30, -25),
+      target: new THREE.Vector3(-18, 12, -12),
       duration: 10,
       mood: 'sunset',
       easing: easeInOutCubic,
     },
-    // 4. Face-me-I-face-you building (right/south side)
+    // 4. Face-me-I-face-you building (right/south side) - pulled back for full facade
     {
-      position: new THREE.Vector3(22, 18, -5),
-      target: new THREE.Vector3(18, 6, -3),
+      position: new THREE.Vector3(30, 25, -10),
+      target: new THREE.Vector3(18, 8, -3),
       duration: 10,
       mood: 'sunset',
       easing: easeInOutCubic,
     },
-    // 5. Mama-put stall and street life
+    // 5. Transition to night - wide street view
     {
-      position: new THREE.Vector3(15, 8, 15),
+      position: new THREE.Vector3(0, 20, 30),
+      target: new THREE.Vector3(0, 3, 10),
+      duration: 8,
+      mood: 'night',
+      easing: easeInOutCubic,
+    },
+    // 6. Mama-put stall and street life - night with fireworks visible
+    {
+      position: new THREE.Vector3(20, 15, 20),
       target: new THREE.Vector3(10, 3, 12),
       duration: 8,
       mood: 'night',
       easing: easeInOutCubic,
     },
-    // 6. Danfo bus on road
+    // 7. Danfo bus on road - night, fireworks overhead
     {
-      position: new THREE.Vector3(0, 12, 20),
+      position: new THREE.Vector3(-5, 18, 25),
       target: new THREE.Vector3(0, 2, 15),
       duration: 8,
       mood: 'night',
       easing: easeInOutCubic,
     },
-    // 7. Palm trees and street sign
+    // 8. Palm trees and street sign - night, fireworks visible
     {
-      position: new THREE.Vector3(-10, 15, 25),
-      target: new THREE.Vector3(-5, 4, 22),
+      position: new THREE.Vector3(-15, 20, 30),
+      target: new THREE.Vector3(-5, 5, 22),
       duration: 8,
-      mood: 'noon',
+      mood: 'night',
       easing: easeInOutCubic,
     },
-    // 8. Return to overview
+    // 9. Wide night panorama - fireworks display
     {
-      position: new THREE.Vector3(0, 30, 35),
+      position: new THREE.Vector3(0, 35, 40),
       target: new THREE.Vector3(0, 5, 0),
-      duration: 13,
+      duration: 8,
+      mood: 'night',
+      easing: easeInOutCubic,
+    },
+    // 10. Return to overview - noon transition
+    {
+      position: new THREE.Vector3(0, 40, 50),
+      target: new THREE.Vector3(0, 5, 0),
+      duration: 11,
       mood: 'noon',
       easing: easeInOutCubic,
     },
