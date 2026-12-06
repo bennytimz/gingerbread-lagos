@@ -138,8 +138,8 @@ async function init(): Promise<void> {
   clickHandler = setupClickHandling(camera, renderer, composition.clickables);
   clickHandler.setScene(scene);
 
-  // Apply initial mood
-  applyMood(currentMood);
+  // Apply initial mood instantly (not as a transition)
+  applyMood(currentMood, true);
 
   // Start render loop
   animate();
@@ -299,6 +299,11 @@ function animate(): void {
 
   // Update atmosphere animations (particles, etc.)
   updateAtmosphereAnimations(delta, elapsed);
+
+  // Update fireworks (night mood only)
+  if (composition.atmosphere.updateFireworks) {
+    composition.atmosphere.updateFireworks(delta, elapsed, currentMood);
+  }
 
   // Render
   renderer.render(scene, camera);
