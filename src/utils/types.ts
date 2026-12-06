@@ -68,7 +68,10 @@ export interface SceneComposition {
   scene: THREE.Scene;
   buildings: THREE.Group;
   street: THREE.Group;
-  atmosphere: THREE.Group;
+  atmosphere: THREE.Group & {
+    updateFireworks?: (delta: number, elapsed: number, currentMood: MoodType) => void;
+    getFireworksPoints?: () => THREE.Points;
+  };
   clickables: ClickableObject[];
 }
 
